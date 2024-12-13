@@ -1,1 +1,95 @@
 # ProFormer
+
+**ProFormer** is a deep learning-based pipeline for proteomic data analysis, designed to classify samples based on biological or clinical status using mass spectrometric (MS) data. By leveraging the full spectrum of proteomic dimensions — retention time, mass-to-charge ratio, intensity, and ion mobility — ProFormer offers a robust approach to predict the sample class.
+
+---
+
+## Features
+
+- **Multi-dimensional data integration**: Utilizes retention time, mass-to-charge ratio, intensity, and ion mobility for comprehensive analysis.
+- **Flexible model configurations**: Supports both transformer-based tabular model and image-based models from the PyTorch Image Models (timm) library.
+  - The **image-based approach** can handle up to 3 dimensions of data, such as mass-to-charge ratio, retention time, and intensity.
+  - The **tabular transformer** is highly flexible and can accommodate any number of dimensions, as it processes data in a tabular format.
+- **Customizable pipeline**: Allows users to fine-tune hyperparameters, data paths, and training configurations via a configuration file.
+- **Seamless training and validation**: Streamlined process for training and evaluating models on proteomic datasets.
+
+---
+
+## Installation
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/DBO-DKFZ/ProFormer.git
+   cd ProFormer
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+Alternatively, you can set up the environment using Conda:
+
+   ```bash
+   conda env create -f environment.yaml
+   conda activate pro
+   ```
+
+---
+
+## Data Preparation
+
+### Input Data
+
+The pipeline requires the following:
+
+- **Pickle files** for each dataset (train, validate, and test), containing:
+  - A `.csv` table with sample names under the `runs` column and their corresponding labels under the `label` column.
+- **Sample feature tables** in `.csv` format, containing the desired proteomic dimensions for each sample.
+
+### Configuration File
+
+A configuration file is used to define all model and data parameters, including:
+
+- Hyperparameters
+- File paths
+- Training configurations
+
+Refer to the `wanted_conf.yaml` example file for guidance.
+
+---
+
+## Training the Model
+
+To train a model using Proformer:
+
+1. Adjust the configuration file (`wanted_conf.yaml`) to match your dataset and model preferences.
+
+2. Run the training script:
+
+   ```bash
+   python -m train
+   ```
+
+The script will:
+- Load data and labels from the specified pickle files.
+- Initialize the selected model (tabular transformer or a image-based model).
+- Train and validate the model using the defined configurations.
+
+---
+
+## Outputs
+
+Upon completion of training, the following outputs will be generated:
+
+- **Trained model weights**: Saved in the directory specified in the configuration file.
+- **Performance metrics**: Including accuracy, precision, recall, and loss curves.
+- **Logs**: Training and validation logs stored for reproducibility and debugging.
+
+---
+
+## Requirements
+
+Dependencies listed in `requirements.txt`
