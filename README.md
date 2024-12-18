@@ -63,7 +63,7 @@ Refer to the `wanted_conf.yaml` example file for guidance.
 
 ## Training the Model
 
-To train a model using Proformer:
+To train a model:
 
 1. Adjust the configuration file (`wanted_conf.yaml`) to match your dataset and model preferences.
 
@@ -73,20 +73,38 @@ To train a model using Proformer:
    python -m train
    ```
 
-The script will:
+The scripts will:
 - Load data and labels from the specified pickle files.
 - Initialize the selected model (tabular transformer or a image-based model).
 - Train and validate the model using the defined configurations.
 
 ---
 
+## Tuning the Model
+
+To tune a model:
+
+1. Adjust configuration in tuning.py to match your setup and wanted hyperparameter space.
+
+2. Run the tuning script:
+
+   ```bash
+   python -m tune.tune
+   ```
+The scripts will:
+- Load data and labels from the specified pickle files.
+- Initialize the selected model (tabular transformer or a image-based model).
+- Tune the model in given hyperparameter space with a Bayesian optimization algorithm.
+  
+---
+
 ## Outputs
 
 Upon completion of training, the following outputs will be generated:
 
-- **Trained model weights**: Saved in the directory specified in the configuration file.
 - **Performance metrics**: Including accuracy, precision, recall, and loss curves.
 - **Logs**: Training and validation logs stored for reproducibility and debugging.
+- - **Trained model weights**: Saved in the logs file.
 
 ---
 
