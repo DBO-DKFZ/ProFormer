@@ -104,10 +104,16 @@ Upon completion of training, the following outputs will be generated:
 
 - **Performance metrics**: Including accuracy, precision, recall, and loss curves.
 - **Logs**: Training and validation logs stored for reproducibility and debugging.
-- - **Trained model weights**: Saved in the logs file.
+- **Trained model weights**: Saved in the logs file.
 
 ---
 
 ## Requirements
 
 Dependencies listed in `requirements.txt`
+
+---
+
+## License
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
+
