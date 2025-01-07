@@ -43,30 +43,29 @@ trainer:
   reload_dataloaders_every_n_epochs: 0
   default_root_dir: null
 model:
-  num_layers: 6
+  num_layers: 2
   lr: 0.002
   wd: 0 
-  input_dim: 5
-  num_heads: 5
-  dim_feedforward: 64
+  input_dim: 4
+  num_heads: 1
+  dim_feedforward: 32
   dropout: 0.25
   weights:
-    - 1.5
-    - 0.5
+    - 0.9
+    - 1.
 data:
   approach: proformer
-  train: path_to_train_pkl/train.pkl
-  val: path_to_validation_pkl/validation.pkl
-  test: path_to_test_pkl/test.pkl
-  batch_size: 32
-  root: path_to_train_data/
-  root_val: path_to_validation_data/
-  root_test: path_to_test_data/
+  train: dummy_demo/dummy_train.pkl
+  val: dummy_demo/dummy_val.pkl
+  test: dummy_demo/dummy_test.pkl
+  batch_size: 1
+  root: dummy_demo/dummy_data
+  root_val: dummy_demo/dummy_data
+  root_test: dummy_demo/dummy_data
   features: 
   - Mass
-  - Precursor.Charge
-  - iRT
-  - iIM
-  - Ms1.Translated_norm
+  - Charge
+  - Retention time
+  - Intensity
   norm: z-norm
-exp_name: "Example config"
+exp_name: "Example config for demo"
