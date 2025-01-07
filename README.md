@@ -16,6 +16,7 @@
 ---
 
 ## Installation
+The installation and verification process can be done in a few minutes with the following steps:
 
 1. Clone this repository:
 
@@ -37,9 +38,28 @@ Alternatively, you can set up the environment using Conda:
    conda activate pro
    ```
 
+### Demo: Running with Simulated Data
+This project includes simulated (dummy) data to facilitate quick testing and demonstration of the model's training and evaluation process.
+
+To run the demo, execute the following command from the project root (Approximately 1 minute on an average GPU):
+   ```bash
+   python -m train
+   ```
+A log file will be generated in the project directory after execution, along with the expected output (metrics of your test data) on the console:
+   ```bash
+   ───────────────────────────────────────────────
+         val/acc                    0.5
+        val/auroc                   1.0
+        val/loss             0.620395302772522
+       val/recall                   0.0
+   ──────────────────────────────────────────────
+
+   ```
 ---
 
 ## Data Preparation
+
+When using your own data, the following structure of the data and configuration must be followed to utilize the pipeline.
 
 ### Input Data
 
