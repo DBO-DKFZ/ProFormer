@@ -130,7 +130,7 @@ Upon completion of training, the following outputs will be generated:
 
 ## Requirements
 
-Dependencies listed in `requirements.txt`
+Dependencies listed in `requirements.txt` and tested on a linux-64 device.
 
 ---
 
