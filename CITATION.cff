@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived software release and the associated article."
+title: "ProFormer"
+type: software
+authors:
+  - family-names: "Kühn"
+    given-names: "Arlene"
+    orcid: "https://orcid.org/0009-0007-0852-2064"
+version: "1.0.0"
+repository-code: "https://github.com/DBO-DKFZ/ProFormer"
+url: "https://github.com/DBO-DKFZ/ProFormer"
+license: MIT
+keywords:
+  - deep learning
+  - multimodal learning
+  - transformer
