@@ -27,15 +27,17 @@ The installation and verification process can be done in a few minutes with the 
 
 2. Install dependencies:
 
+You can set up the environment using Conda (recommended):
+
    ```bash
-   pip install -r requirements.txt
+   conda env create -f environment.yml
+   conda activate pro
    ```
 
-Alternatively, you can set up the environment using Conda:
+Alternatively: 
 
    ```bash
-   conda env create -f environment.yaml
-   conda activate pro
+   pip install -r requirements.txt
    ```
 
 ### Demo: Running with Simulated Data
