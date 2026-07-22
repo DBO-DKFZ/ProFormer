@@ -55,13 +55,13 @@ model:
     - 1.
 data:
   approach: proformer
-  train: dummy_demo/dummy_train.pkl
-  val: dummy_demo/dummy_val.pkl
-  test: dummy_demo/dummy_test.pkl
+  train: demo/dummy_train.pkl
+  val: demo/dummy_val.pkl
+  test: demo/dummy_test.pkl
   batch_size: 1
-  root: dummy_demo/dummy_data
-  root_val: dummy_demo/dummy_data
-  root_test: dummy_demo/dummy_data
+  root: demo/dummy_data
+  root_val: demo/dummy_data
+  root_test: demo/dummy_data
   features: 
   - Mass
   - Charge
