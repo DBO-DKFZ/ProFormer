@@ -29,30 +29,7 @@ class PatchMerger(nn.Module):
         self.feat_drop = nn.Dropout(feat_drop)
         self.proj = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, dim_proj))
 
-    @staticmethod
-    def random_masking(x: torch.tensor, mask_ratio: float) -> torch.tensor:
-        """
-        Perform per-sample random masking by per-sample shuffling.
-        Per-sample shuffling is done by argsort random noise.
-        Stolen from MAE.
-        :param x: [N, L, D], sequence
-        :param mask_ratio: ratio of how much noise is added
-        :return: masked input
-        """
-        batch_size, length, dim = x.shape
-        len_keep = int(length * (1 - mask_ratio))
-
-        noise = torch.rand(batch_size, length, device=x.device)  # noise in [0, 1]
-
-        # sort noise for each sample
-        ids_shuffle = torch.argsort(noise, dim=1)
-
-        # keep the first subset
-        ids_keep = ids_shuffle[:, :len_keep]
-        x_masked = torch.gather(x, dim=1, index=ids_keep.unsqueeze(-1).repeat(1, 1, dim))
-
-        return x_masked
-
+    
     def forward(self, x: torch.tensor) -> torch.tensor:
         """
         Forward pass of the learnable patch merger
